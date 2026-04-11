@@ -1,0 +1,14 @@
+[
+  {
+    "id": "q0kfjhTYHNU2wz1tDHCHT",
+    "name": "Food",
+    "description": "음식에 대한 카테고리",
+    "createdAt": "2026-04-11T05:01:32.408Z"
+  },
+  {
+    "id": "Yv1hsXKoMTyJWRCChTWTL",
+    "name": "Music",
+    "description": "음악에 관한 카테고리",
+    "createdAt": "2026-04-11T05:03:16.655Z"
+  }
+]
