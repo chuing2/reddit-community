@@ -20,13 +20,16 @@
 {:else}
 	<div class="mt-6 grid gap-4">
 		{#each data.categories as category (category.id)}
-			<div class="rounded-lg bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+			<a
+				href="/categories/{category.id}"
+				class="block rounded-lg bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
+			>
 				<h2 class="text-lg font-semibold text-gray-900">{category.name}</h2>
 				<p class="mt-1 text-sm text-gray-600">{category.description}</p>
 				<p class="mt-2 text-xs text-gray-400">
 					{new Date(category.createdAt).toLocaleDateString('ko-KR')}
 				</p>
-			</div>
+			</a>
 		{/each}
 	</div>
 {/if}

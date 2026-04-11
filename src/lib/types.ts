@@ -4,3 +4,11 @@ export interface Category {
   description: string;
   createdAt: string;
 }
+
+export interface Post {
+  id: string;
+  categoryId: string;
+  title: string;
+  content: string;
+  createdAt: string;
+}

@@ -27,6 +27,11 @@ export async function createCategory(name: string, description: string): Promise
   return category;
 }
 
+export async function getCategoryById(id: string): Promise<Category | undefined> {
+  const categories = await readJsonFile<Category>(FILENAME);
+  return categories.find((c) => c.id === id);
+}
+
 export async function categoryExists(name: string): Promise<boolean> {
   const categories = await readJsonFile<Category>(FILENAME);
   return categories.some((c) => c.name.toLowerCase() === name.trim().toLowerCase());
