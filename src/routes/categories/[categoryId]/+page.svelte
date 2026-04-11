@@ -23,13 +23,16 @@
 {:else}
 	<div class="mt-6 grid gap-4">
 		{#each data.posts as post (post.id)}
-			<div class="rounded-lg bg-white p-5 shadow-sm">
+			<a
+				href="/categories/{data.category.id}/posts/{post.id}"
+				class="block rounded-lg bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
+			>
 				<h2 class="text-lg font-semibold text-gray-900">{post.title}</h2>
-				<p class="mt-2 text-sm text-gray-700 whitespace-pre-wrap">{post.content}</p>
+				<p class="mt-2 line-clamp-2 text-sm text-gray-700">{post.content}</p>
 				<p class="mt-3 text-xs text-gray-400">
 					{new Date(post.createdAt).toLocaleDateString('ko-KR')}
 				</p>
-			</div>
+			</a>
 		{/each}
 	</div>
 {/if}
