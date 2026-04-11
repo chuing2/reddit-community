@@ -36,6 +36,18 @@ export async function deletePost(id: string): Promise<void> {
   await writeJsonFile(FILENAME, filtered);
 }
 
+export async function searchPosts(query: string): Promise<Post[]> {
+  const posts = await readJsonFile<Post>(FILENAME);
+  const lowerQuery = query.toLowerCase();
+  return posts
+    .filter(
+      (p) =>
+        p.title.toLowerCase().includes(lowerQuery) ||
+        p.content.toLowerCase().includes(lowerQuery)
+    )
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+}
+
 export async function createPost(
   categoryId: string,
   title: string,
